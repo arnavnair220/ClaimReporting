@@ -46,5 +46,5 @@ Thumbs.db
 ngrok-config.yml
 ngrok-config-temp.yml
 
-# Windows batch files (if they contain sensitive info)
-*.bat
+# ngrok temp files
+ngrok-*.log
