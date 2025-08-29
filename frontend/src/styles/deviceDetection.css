@@ -1,0 +1,244 @@
+/* Device Detection using CSS Media Queries */
+/* This is the most reliable method for styling and layout */
+
+/* Base styles (mobile-first approach) */
+.device-indicator {
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Mobile styles (default) */
+.mobile-only {
+  display: block;
+}
+
+.tablet-only {
+  display: none;
+}
+
+.desktop-only {
+  display: none;
+}
+
+.mobile-indicator {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 2px solid #3b82f6;
+}
+
+/* Tablet styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .mobile-only {
+    display: none;
+  }
+  
+  .tablet-only {
+    display: block;
+  }
+  
+  .desktop-only {
+    display: none;
+  }
+  
+  .tablet-indicator {
+    background-color: #f3e8ff;
+    color: #7c3aed;
+    border: 2px solid #8b5cf6;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1025px) {
+  .mobile-only {
+    display: none;
+  }
+  
+  .tablet-only {
+    display: none;
+  }
+  
+  .desktop-only {
+    display: block;
+  }
+  
+  .desktop-indicator {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 2px solid #22c55e;
+  }
+}
+
+/* Large desktop styles */
+@media (min-width: 1366px) {
+  .large-desktop-indicator {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+  }
+}
+
+/* Touch device detection using media queries */
+@media (hover: none) and (pointer: coarse) {
+  .touch-device {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 2px solid #ef4444;
+  }
+}
+
+/* Non-touch device detection */
+@media (hover: hover) and (pointer: fine) {
+  .non-touch-device {
+    background-color: #f0f9ff;
+    color: #0369a1;
+    border: 2px solid #0ea5e9;
+  }
+}
+
+/* High DPI display detection */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi {
+    background-color: #fdf4ff;
+    color: #a21caf;
+    border: 2px solid #c026d3;
+  }
+}
+
+/* Landscape orientation */
+@media (orientation: landscape) {
+  .landscape {
+    background-color: #fffbeb;
+    color: #a16207;
+    border: 2px solid #f59e0b;
+  }
+}
+
+/* Portrait orientation */
+@media (orientation: portrait) {
+  .portrait {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 2px solid #22c55e;
+  }
+}
+
+/* Print styles */
+@media print {
+  .print-only {
+    display: block;
+  }
+  
+  .no-print {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border: 2px solid #4b5563;
+  }
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  .light-mode {
+    background-color: #f9fafb;
+    color: #111827;
+    border: 2px solid #d1d5db;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .reduced-motion {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 2px solid #9ca3af;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .high-contrast {
+    background-color: #000000;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+  }
+}
+
+/* Responsive grid system */
+.responsive-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Responsive typography */
+.responsive-text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .responsive-text {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+  }
+}
+
+/* Responsive spacing */
+.responsive-spacing {
+  padding: 1rem;
+  margin: 1rem;
+}
+
+@media (min-width: 768px) {
+  .responsive-spacing {
+    padding: 1.5rem;
+    margin: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-spacing {
+    padding: 2rem;
+    margin: 2rem;
+  }
+} 

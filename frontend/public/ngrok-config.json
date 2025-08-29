@@ -1,0 +1,6 @@
+{
+  "frontendUrl": "https://claimreporting.ngrok.io",
+  "backendUrl": "https://claimreporting-api.ngrok.io",
+  "timestamp": "2025-01-27T00:00:00.000Z",
+  "note": "Update this file after starting ngrok to match the actual URLs generated"
+}

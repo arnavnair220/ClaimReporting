@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  password    String
+  firstName   String
+  lastName    String
+  role        Role     @default(EMPLOYEE)
+  companyId   String?
+  departmentId String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  company     Company? @relation(fields: [companyId], references: [id])
+  department  Department? @relation(fields: [departmentId], references: [id])
+  
+  incidentsReported   Incident[] @relation("ReportedBy")
+  incidentsSupervised Incident[] @relation("SupervisedBy")
+  credits             Credit[]
+  notifications       Notification[]
+  
+  @@map("users")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String
+  industry    String?
+  size        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  users       User[]
+  departments Department[]
+  incidents   Incident[]
+  
+  @@map("companies")
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  companyId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  company   Company @relation(fields: [companyId], references: [id])
+  users     User[]
+  incidents Incident[]
+  
+  @@map("departments")
+}
+
+model Incident {
+  id              String        @id @default(cuid())
+  description     String
+  severity        Severity      @default(LOW)
+  status          IncidentStatus @default(REPORTED)
+  
+  reportedById    String?       // User ID when logged in, null for anonymous
+  supervisedById  String?
+  companyId       String?
+  departmentId    String?
+  
+  // New fields for anonymous reporting
+  reporterName    String?       // Optional reporter name (can be used for anonymous or logged-in reports)
+  affectedParty   String        @default("Unknown") // Required - who was affected by the incident
+  
+  location        String?
+  coordinates     String?
+  injuryType      String?
+  bodyPart        String?
+  
+  incidentDate    DateTime
+  reportedAt      DateTime      @default(now())
+  validatedAt     DateTime?
+  
+  timeToReport    Int?          // Calculated field: hours between incident and report
+  
+  isIncidentLog   Boolean       @default(false)
+  
+  // New fields for tracking report source
+  isSelfReport    Boolean       @default(false)
+  isSupervisorReport Boolean    @default(false)
+  
+  photos          String?
+  voiceRecording  String?
+  
+  aiTriageResult  Json?
+  riskScore       Float?
+  
+  estimatedSavings Float?
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  reportedBy      User?         @relation("ReportedBy", fields: [reportedById], references: [id])
+  supervisedBy    User?         @relation("SupervisedBy", fields: [supervisedById], references: [id])
+  company         Company?      @relation(fields: [companyId], references: [id])
+  department      Department?   @relation(fields: [departmentId], references: [id])
+  
+  credits         Credit[]
+  notifications   Notification[]
+  
+  @@map("incidents")
+}
+
+model Credit {
+  id          String      @id @default(cuid())
+  userId      String
+  incidentId  String?
+  amount      Int
+  type        CreditType
+  description String
+  earnedAt    DateTime    @default(now())
+  
+  user        User        @relation(fields: [userId], references: [id])
+  incident    Incident?   @relation(fields: [incidentId], references: [id])
+  
+  @@map("credits")
+}
+
+model Notification {
+  id         String           @id @default(cuid())
+  userId     String
+  incidentId String?
+  type       NotificationType
+  title      String
+  message    String
+  isRead     Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+  
+  user       User             @relation(fields: [userId], references: [id])
+  incident   Incident?        @relation(fields: [incidentId], references: [id])
+  
+  @@map("notifications")
+}
+
+model Example {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  injuryType     String
+  bodyPart       String?
+  severity       Severity
+  outcome        String
+  timeToReport   Int?
+  complications  Boolean  @default(false)
+  tags           String?
+  createdAt      DateTime @default(now())
+  
+  @@map("examples")
+}
+
+enum Role {
+  EMPLOYEE
+  SUPERVISOR
+  RISK_SERVICES
+}
+
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IncidentStatus {
+  REPORTED
+  IN_REVIEW
+  VALIDATED
+  ESCALATED
+  CLOSED
+}
+
+enum CreditType {
+  TIMELY_REPORT
+  EARLY_REPORT
+  COMPLETE_DETAILS
+  FOLLOW_UP
+  SAFETY_SUGGESTION
+}
+
+enum NotificationType {
+  INCIDENT_REPORTED
+  VALIDATION_REQUIRED
+  REMINDER
+  CREDIT_EARNED
+  PATTERN_ALERT
+}
